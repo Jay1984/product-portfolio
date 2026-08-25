@@ -1,7 +1,7 @@
 'use client'
 
 import { Prospect } from '@/lib/mockProspects'
-import { ChevronRight, Checkbox } from 'lucide-react'
+import { ChevronRight, Check } from 'lucide-react'
 
 interface ProspectCardProps {
   prospect: Prospect
@@ -38,9 +38,9 @@ export default function ProspectCard({
             <div className="flex items-start gap-3">
               <button
                 onClick={onAddToCampaign}
-                className={`mt-0.5 p-1 rounded transition ${isSelected ? 'bg-brand-600 text-white' : 'bg-slate-700 text-slate-400 hover:bg-slate-600'}`}
+                className={`mt-0.5 p-1 rounded transition border ${isSelected ? 'bg-brand-600 border-brand-500 text-white' : 'bg-slate-700 border-slate-600 text-slate-400 hover:bg-slate-600'}`}
               >
-                <Checkbox className="w-4 h-4" fill={isSelected ? 'currentColor' : 'none'} />
+                {isSelected ? <Check className="w-4 h-4" /> : <div className="w-4 h-4" />}
               </button>
               <div>
                 <h3 className="text-lg font-semibold text-white">{prospect.name}</h3>
